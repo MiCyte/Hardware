@@ -1,0 +1,22 @@
+name: Check
+
+# The reference against the vectors, and the tree model against the draft's rules.
+# Nothing is installed and no third-party action runs beyond the checkout.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The reference agrees with the vectors
+        run: python3 check.py
+      - name: The tree model keeps the minting rules
+        run: python3 -m unittest -v test_tree

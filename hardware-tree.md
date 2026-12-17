@@ -7,8 +7,9 @@ that a junction on a wire can decide what to do with a frame by comparing bits.
 
 **Status: a draft.** The Python reference reads and writes every id on this page
 ([`reference/hardware.py`](reference/hardware.py)) and the vectors hold it
-([`vectors/hardware.json`](vectors/hardware.json)). No store keeps the branch yet, no call
-is made at one of its nodes, and no transport is specified. What is not decided is listed
+([`vectors/hardware.json`](vectors/hardware.json)). A tree can be kept in a file
+([`reference/tree.py`](reference/tree.py)); the core's store does not keep the branch yet,
+no call is made at one of its nodes, and no transport is specified. What is not decided is listed
 in §11. An address on this page may still move.
 
 ## 1. Why a branch of its own
@@ -149,6 +150,9 @@ The rules that keep an address beneath `1-4` good keep one good here
 - **A device that is moved is a new node.** Unplugging a camera from one junction and
   wiring it behind another gives it a new id. The old node is retired. Its home does not
   change, so its log goes on.
+- **What is wired beneath a moved device moves with it.** Each is somewhere else now, so
+  each is a new node under the new one, minted in the order the old ones were, with the
+  title, type and home it had. Retiring the old node takes what was beneath it out of use.
 - **Only the instance writes beneath `1-5`.** A device does not name itself.
 
 A low ordinal is a short code: the first child costs one bit and the next two cost three
@@ -199,7 +203,10 @@ group address   := 03 : the same
 
 ## 11. Not decided
 
-- **A store that keeps the branch**, and the command that mints a network or a device.
+- **A store that keeps the branch.** [`reference/tree.py`](reference/tree.py) keeps one in a
+  file, with the commands that mint a network, wire a device, move it and retire it, so a
+  wiring can be tried and drawn. The core's own store does not hold the branch yet: the
+  rows a device node is written as, and how a device is seated there, are not written.
 - **A call at a device node.** A frame names a node beneath `1-4` or the instance
   ([`leans-on.md`](leans-on.md) §5). A call an instance sends *to* a device, addressed by its
   id, is the next thing this page needs.
