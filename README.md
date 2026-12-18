@@ -1,20 +1,31 @@
 # Hardware
 
-A draft standard for how a MiCyte instance names its hardware: **a device's id is its place
-in the wiring, and a junction on the wire decides what to do with a frame by comparing
-bits.**
+Two draft standards for the hardware of a MiCyte instance.
 
-This repository is where that draft is worked out. It holds the page, a reference
-implementation in one file, and the vectors a second implementation is held to. When the
-draft is settled it joins the rest of the MiCyte standard (the system tree, the call frame
-and the MSS binary format it takes its bits from), and this repository stays as its
-history.
+- **The hardware tree**: how an instance names its hardware. **A device's id is its place
+  in the wiring, and a junction on the wire decides what to do with a frame by comparing
+  bits.** [`hardware-tree.md`](hardware-tree.md)
+- **The Hyphae Bus**, and its convention **HBI** (Hyphae Bus Interfacing): the first wire
+  those ids travel on. A chain of junctions (*uni-mods*) on wired Ethernet, with one
+  *principal node* at its head that speaks for the bus to the instance and keeps what the
+  devices say while the instance cannot be reached. [`hyphae-bus.md`](hyphae-bus.md)
 
-**Status: a draft.** Ids can be read, written and routed, and a wiring can be kept in a
-file, changed and drawn (`reference/tree.py`). The core's store does not hold the branch
-yet, no call is addressed to a device, and no transport is specified. An address on these
-pages may still move. What is undecided is listed in
-[`hardware-tree.md`](hardware-tree.md) §11.
+This repository is where the drafts are worked out. It holds each page, a reference
+implementation in one file, and the vectors a second implementation is held to. The
+standard they lean on (the system tree, the call frame and the MSS binary format the bits
+come from) is copied under [`standard/`](standard/README.md). When a draft is settled it
+joins that standard, and this repository stays as its history.
+
+**Status: drafts.** Ids can be read, written and routed, and a wiring can be kept in a
+file, changed and drawn (`reference/tree.py`). What crosses a Hyphae Bus can be read and
+written octet for octet (`reference/hbi.py`). The core's store does not hold the branch
+yet, no call is addressed to a device's own node, no firmware exists, and nothing here
+has been on a wire. A number on these pages may still move. What is undecided is listed
+in [`hardware-tree.md`](hardware-tree.md) §11 and [`hyphae-bus.md`](hyphae-bus.md) §14.
+
+**Writing firmware for a uni-mod or a fab-mod?** Read [`hyphae-bus.md`](hyphae-bus.md):
+§11 is what a firmware must do, §13 is what it may rely on while the draft moves, and
+[`vectors/hbi.json`](vectors/hbi.json) is what it is held to.
 
 ## The idea in one screen
 
@@ -76,6 +87,11 @@ without knowing it.
 | [`reference/tree.py`](reference/tree.py) | a hardware tree kept in one file: mint a network, wire a device, move it, retire it, draw the hierarchy, and say what each junction does with a frame |
 | [`examples/house.json`](examples/house.json) | the worked example of the draft's §12 as such a file |
 | [`test_tree.py`](test_tree.py) | holds the tree to the draft's minting rules, and its house to the vectors |
+| [`hyphae-bus.md`](hyphae-bus.md) | the Hyphae Bus draft: the parts, the principal node, the wire, addresses, the unit an Ethernet frame carries, a call and its answer, who is calling, how a new board is given its place, what the principal node keeps, what a firmware must do, what is not decided, a worked example |
+| [`reference/hbi.py`](reference/hbi.py) | the HBI reference: one file, beside `hardware.py` and importing it |
+| [`vectors/hbi.json`](vectors/hbi.json) | units and their octets, a frame cut into parts, a path as octets, hello, assign and beat, who a unit is from, who takes it, the first build's addresses, and everything that must be refused |
+| [`check_hbi.py`](check_hbi.py) | holds the HBI reference to its vectors |
+| [`standard/`](standard/README.md) | a copy of the MSS and MPI pages the drafts cite, with their vectors. Not edited here |
 
 ## Model a wiring
 
@@ -127,26 +143,29 @@ python3 check.py
 ```
 
 It prints `the reference agrees with vectors/hardware.json on all 553 checks`, or the
-first disagreements and a non-zero exit. `python3 -m unittest test_tree` holds the tree
-model to the minting rules. Both run on every push and pull request.
+first disagreements and a non-zero exit. `python3 check_hbi.py` does the same for the
+Hyphae Bus (188 checks against `vectors/hbi.json`), and `python3 -m unittest test_tree`
+holds the tree model to the minting rules. All three run on every push and pull request,
+with a fourth step that refuses a copy of the standard that has drifted from its manifest.
 
 A second implementation, in C on a microcontroller or in anything else, is right when it
-gives the answers in `vectors/hardware.json`. The file says how each case is to be read in
-its `note` fields. The cases that must be *refused* matter as much as the ones that must be
-answered.
+gives the answers in `vectors/hardware.json` and `vectors/hbi.json`. Each file says how
+its cases are to be read in its `note` fields. The cases that must be *refused* matter as
+much as the ones that must be answered.
 
 `vectors/hardware.json` and the body of `reference/hardware.py` are the MiCyte core's own,
-copied here unchanged. `reference/tree.py` is worked out here first and is not in the core. The reference's first section restates the core's path and gamma
-primitives so the file runs alone.
+copied here unchanged. `reference/tree.py`, `reference/hbi.py` and `vectors/hbi.json` are
+worked out here first and are not in the core. The reference's first section restates the
+core's path and gamma primitives so the file runs alone.
 
 ## What is not here yet
 
 - the branch in the core's own store, and a device seated there;
 - a call an instance sends *to* a device, addressed by its id;
-- the transport: which frame type carries a call on Ethernet, how a sender is proved on a
-  wire, which answer belongs to which call, and a frame longer than its unit;
-- bulk data, such as a camera's footage, which is not a call;
-- firmware for a junction;
+- a transport other than the Hyphae Bus, and the bus on a wire it shares;
+- bulk data, such as a camera's footage or a print's job file, which is not a call;
+- what a machine's own document holds: the rows a printer's fab-mod reads and writes;
+- firmware for a junction, and the software of a principal node;
 - power, connectors and the board, which are not this standard's.
 
 ## Changing it

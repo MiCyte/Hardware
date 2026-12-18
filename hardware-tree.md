@@ -213,7 +213,9 @@ group address   := 03 : the same
 - **The transport.** Which frame type carries a call on Ethernet, how a sender is proved
   on a wire (a seat's own key, or the manager that fronts the wire, as
   [`leans-on.md`](leans-on.md) §5 says a binding must), which answer belongs to which
-  call, and a frame longer than its unit.
+  call, and a frame longer than its unit. A first binding is being drafted here before
+  it joins the standard: the **Hyphae Bus**, a chain of junctions on wired Ethernet, and
+  its convention **HBI** (Hyphae Bus Interfacing), [`hyphae-bus.md`](hyphae-bus.md).
 - **Bulk data.** A camera's footage is not a call. The manager says who may ask, and the
   two devices then speak to each other directly. How that is granted is not written.
 - **Power, connectors and the board.** Not this standard's.

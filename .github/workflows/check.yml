@@ -1,6 +1,7 @@
 name: Check
 
-# The reference against the vectors, and the tree model against the draft's rules.
+# The references against their vectors, the tree model against the draft's rules, and the
+# copy of the standard against its manifest.
 # Nothing is installed and no third-party action runs beyond the checkout.
 
 on:
@@ -20,3 +21,7 @@ jobs:
         run: python3 check.py
       - name: The tree model keeps the minting rules
         run: python3 -m unittest -v test_tree
+      - name: The Hyphae Bus reference agrees with its vectors
+        run: python3 check_hbi.py
+      - name: The copy of the standard has not drifted
+        run: cd standard && sha256sum -c --quiet COPY.sha256

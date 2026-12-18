@@ -1,0 +1,784 @@
+{
+ "note": "HBI draft 0. Hex is lower case, octets in wire order. `octets` is the Ethernet payload: the unit and the zeros that bring it to 46. A second implementation gives every answer here and refuses every case under a `refused_` key. Where a case is refused, `why` is for the reader and is not compared.",
+ "ethertype": "88b5",
+ "version": 0,
+ "kinds": {
+  "call": 1,
+  "answer": 2,
+  "hello": 3,
+  "assign": 4,
+  "beat": 5
+ },
+ "station_kinds": {
+  "other": 0,
+  "uni-mod": 1,
+  "fab-mod": 2
+ },
+ "states": {
+  "ok": 0,
+  "busy": 1,
+  "fault": 2
+ },
+ "unit_payload_max": 1492,
+ "parts_max": 255,
+ "units": [
+  {
+   "name": "a call of ten octets, padded",
+   "kind": "call",
+   "call": 7,
+   "part": 0,
+   "parts": 1,
+   "payload": "0d11580087028000e507",
+   "octets": "000100070001000a0d11580087028000e50700000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "name": "its answer: done, nothing read (the six bits 1 100 1 0, packed)",
+   "kind": "answer",
+   "call": 7,
+   "part": 0,
+   "parts": 1,
+   "payload": "72",
+   "octets": "00020007000100017200000000000000000000000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "name": "the highest call number",
+   "kind": "call",
+   "call": 65535,
+   "part": 0,
+   "parts": 1,
+   "payload": "0d11580087028000e507",
+   "octets": "0001ffff0001000a0d11580087028000e50700000000000000000000000000000000000000000000000000000000"
+  },
+  {
+   "name": "a payload that needs no padding",
+   "kind": "call",
+   "call": 1,
+   "part": 0,
+   "parts": 1,
+   "payload": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425",
+   "octets": "0001000100010026000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425"
+  },
+  {
+   "name": "one octet more than the padding",
+   "kind": "call",
+   "call": 1,
+   "part": 0,
+   "parts": 1,
+   "payload": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20212223242526",
+   "octets": "0001000100010027000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20212223242526"
+  },
+  {
+   "name": "a full unit",
+   "kind": "call",
+   "call": 2,
+   "part": 0,
+   "parts": 2,
+   "payload": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebec",
+   "octets": "00010002000205d4000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fa000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebec"
+  },
+  {
+   "name": "a beat",
+   "kind": "beat",
+   "call": 0,
+   "part": 0,
+   "parts": 1,
+   "payload": "00000001000000",
+   "octets": "00050000000100070000000100000000000000000000000000000000000000000000000000000000000000000000"
+  }
+ ],
+ "refused_units": [
+  {
+   "name": "another version",
+   "octets": "010100070001000a0d11580087028000e50700000000000000000000000000000000000000000000000000000000",
+   "why": "a reader refuses a version it does not read"
+  },
+  {
+   "name": "kind 0",
+   "octets": "000000070001000a0d11580087028000e50700000000000000000000000000000000000000000000000000000000",
+   "why": "not a kind"
+  },
+  {
+   "name": "kind 6",
+   "octets": "000600070001000a0d11580087028000e50700000000000000000000000000000000000000000000000000000000",
+   "why": "not a kind"
+  },
+  {
+   "name": "no parts",
+   "octets": "000100070000000a0d11580087028000e50700000000000000000000000000000000000000000000000000000000",
+   "why": "a frame is one part or more"
+  },
+  {
+   "name": "part 1 of 1",
+   "octets": "000100070101000a0d11580087028000e50700000000000000000000000000000000000000000000000000000000",
+   "why": "parts are numbered from 0"
+  },
+  {
+   "name": "a length past the end",
+   "octets": "000100070001003c0d11580087028000e50700000000000000000000000000000000000000000000000000000000",
+   "why": "cut short"
+  },
+  {
+   "name": "a length above the most a unit carries",
+   "octets": "00010007000105d50d11580087028000e50700000000000000000000000000000000000000000000000000000000",
+   "why": "cut short or too long"
+  },
+  {
+   "name": "padding that is not zero",
+   "octets": "000100070001000a0d11580087028000e50700000000000000000000000000000000000000000000000000000001",
+   "why": "what follows the stated length is zeros"
+  },
+  {
+   "name": "seven octets",
+   "octets": "00010007000100",
+   "why": "shorter than a header"
+  },
+  {
+   "name": "a beat in two parts",
+   "octets": "000500000002000a0d11580087028000e50700000000000000000000000000000000000000000000000000000000",
+   "why": "a hello, an assign and a beat are one part"
+  }
+ ],
+ "frames": [
+  {
+   "name": "one part",
+   "kind": "call",
+   "call": 3,
+   "frame_octets": 10,
+   "frame_is": "octet i is i mod 251",
+   "frame_sha256": "1f825aa2f0020ef7cf91dfa30da4668d791c5d4824fc8e41354b89ec05795ab3",
+   "parts": 1,
+   "payload_octets": [
+    10
+   ],
+   "last_payload_octets": 10,
+   "first_unit_header": "000100030001000a",
+   "last_unit_header": "000100030001000a"
+  },
+  {
+   "name": "exactly one full part",
+   "kind": "call",
+   "call": 4,
+   "frame_octets": 1492,
+   "frame_is": "octet i is i mod 251",
+   "frame_sha256": "300992e47782ea9935b0ddb70e0e7c2b37fbc0d775e968eb57679a109e942b37",
+   "parts": 1,
+   "payload_octets": [
+    1492
+   ],
+   "last_payload_octets": 1492,
+   "first_unit_header": "00010004000105d4",
+   "last_unit_header": "00010004000105d4"
+  },
+  {
+   "name": "one octet into a second part",
+   "kind": "call",
+   "call": 5,
+   "frame_octets": 1493,
+   "frame_is": "octet i is i mod 251",
+   "frame_sha256": "63ae6bc203c76e5ef882ce04b561d995dfdb2d52d90749e0b5085c0d65f0a8e2",
+   "parts": 2,
+   "payload_octets": [
+    1492,
+    1
+   ],
+   "last_payload_octets": 1,
+   "first_unit_header": "00010005000205d4",
+   "last_unit_header": "0001000501020001"
+  },
+  {
+   "name": "three parts",
+   "kind": "answer",
+   "call": 6,
+   "frame_octets": 4000,
+   "frame_is": "octet i is i mod 251",
+   "frame_sha256": "195cdf0b6fc7eed49e63cf6e8b06957747fcacc7ef41ac653705baf4bc0db8a3",
+   "parts": 3,
+   "payload_octets": [
+    1492,
+    1492,
+    1016
+   ],
+   "last_payload_octets": 1016,
+   "first_unit_header": "00020006000305d4",
+   "last_unit_header": "00020006020303f8"
+  },
+  {
+   "name": "the longest frame carried",
+   "kind": "answer",
+   "call": 8,
+   "frame_octets": 380460,
+   "frame_is": "octet i is i mod 251",
+   "frame_sha256": "4132f2d8c534e0b69b3129160bbe1d3cf9d57c2dbb8167a0366ea75e3c8d9095",
+   "parts": 255,
+   "payload_octets": [
+    1492,
+    1492,
+    1492,
+    "…"
+   ],
+   "last_payload_octets": 1492,
+   "first_unit_header": "0002000800ff05d4",
+   "last_unit_header": "00020008feff05d4"
+  }
+ ],
+ "refused_joins": [
+  {
+   "name": "a part is missing",
+   "of": "the three parts of the frame of 4000 octets, call 6",
+   "given": [
+    [
+     6,
+     0,
+     3,
+     1492
+    ],
+    [
+     6,
+     1,
+     3,
+     1492
+    ]
+   ],
+   "given_is": "call, part, parts, payload octets of each unit handed over",
+   "why": "the count says three"
+  },
+  {
+   "name": "out of order",
+   "of": "the three parts of the frame of 4000 octets, call 6",
+   "given": [
+    [
+     6,
+     1,
+     3,
+     1492
+    ],
+    [
+     6,
+     0,
+     3,
+     1492
+    ],
+    [
+     6,
+     2,
+     3,
+     1016
+    ]
+   ],
+   "given_is": "call, part, parts, payload octets of each unit handed over",
+   "why": "parts arrive in order on one wire; a receiver does not sort"
+  },
+  {
+   "name": "a part of another call",
+   "of": "the three parts of the frame of 4000 octets, call 6",
+   "given": [
+    [
+     6,
+     0,
+     3,
+     1492
+    ],
+    [
+     9,
+     1,
+     3,
+     1492
+    ],
+    [
+     6,
+     2,
+     3,
+     1016
+    ]
+   ],
+   "given_is": "call, part, parts, payload octets of each unit handed over",
+   "why": "one frame's parts carry one number"
+  },
+  {
+   "name": "a middle part that is not full",
+   "of": "the three parts of the frame of 4000 octets, call 6",
+   "given": [
+    [
+     6,
+     0,
+     3,
+     1492
+    ],
+    [
+     6,
+     1,
+     3,
+     1491
+    ],
+    [
+     6,
+     2,
+     3,
+     1016
+    ]
+   ],
+   "given_is": "call, part, parts, payload octets of each unit handed over",
+   "why": "every part but the last is full"
+  }
+ ],
+ "refused_cuts": [
+  {
+   "name": "one octet more than the longest frame",
+   "frame_octets": 380461
+  },
+  {
+   "name": "no frame at all",
+   "frame_octets": 0
+  }
+ ],
+ "paths": [
+  {
+   "path": "1",
+   "packed": "03"
+  },
+  {
+   "path": "1-5-1",
+   "packed": "02cb"
+  },
+  {
+   "path": "1-5-1-1",
+   "packed": "1217"
+  },
+  {
+   "path": "1-5-1-2",
+   "packed": "485a"
+  },
+  {
+   "path": "1-5-1-2-1",
+   "packed": "94b5"
+  },
+  {
+   "path": "1-5-1-4-1",
+   "packed": "0252c9"
+  },
+  {
+   "path": "1-4-2",
+   "packed": "0b22"
+  },
+  {
+   "path": "1-4-2-3",
+   "packed": "012113"
+  },
+  {
+   "path": "1-5-1-31",
+   "packed": "12161f"
+  },
+  {
+   "path": "1-5-2-3-1-1",
+   "packed": "04c54f"
+  }
+ ],
+ "refused_paths": [
+  {
+   "packed": "",
+   "why": "empty"
+  },
+  {
+   "packed": "00485a",
+   "why": "a zero octet in front"
+  },
+  {
+   "packed": "90b5",
+   "why": "bits left over after the last ordinal"
+  },
+  {
+   "packed": "242d",
+   "why": "cut off in the last ordinal"
+  },
+  {
+   "packed": "094b",
+   "why": "the count says four ordinals and two follow"
+  },
+  {
+   "packed": "01",
+   "why": "no count"
+  }
+ ],
+ "unplaced": [
+  {
+   "serial": "e66138a1b2c3d4e5",
+   "address": "06:cc:9a:18:47:ed"
+  },
+  {
+   "serial": "0102030405060708",
+   "address": "06:66:84:0d:da:15"
+  },
+  {
+   "serial": "0000000000000000",
+   "address": "06:af:55:70:f5:a1"
+  }
+ ],
+ "hellos": [
+  {
+   "name": "a uni-mod at the head of the chain",
+   "serial": "e66138a1b2c3d4e5",
+   "station_kind": "uni-mod",
+   "firmware": [
+    0,
+    1,
+    0
+   ],
+   "behind": "00:00:00:00:00:00",
+   "payload": "e66138a1b2c3d4e501000100000000000000",
+   "sent_from": "06:cc:9a:18:47:ed",
+   "sent_to": "ff:ff:ff:ff:ff:ff"
+  },
+  {
+   "name": "a fab-mod behind the second uni-mod",
+   "serial": "0102030405060708",
+   "station_kind": "fab-mod",
+   "firmware": [
+    0,
+    1,
+    0
+   ],
+   "behind": "02:2d:00:00:00:00",
+   "payload": "010203040506070802000100022d00000000",
+   "sent_from": "06:66:84:0d:da:15",
+   "sent_to": "ff:ff:ff:ff:ff:ff"
+  },
+  {
+   "name": "something else",
+   "serial": "0000000000000000",
+   "station_kind": "other",
+   "firmware": [
+    255,
+    255,
+    255
+   ],
+   "behind": "00:00:00:00:00:00",
+   "payload": "000000000000000000ffffff000000000000",
+   "sent_from": "06:af:55:70:f5:a1",
+   "sent_to": "ff:ff:ff:ff:ff:ff"
+  }
+ ],
+ "refused_hellos": [
+  {
+   "payload": "e66138a1b2c3d4e5010001000000000000",
+   "why": "17 octets"
+  },
+  {
+   "payload": "e66138a1b2c3d4e50100010000000000000000",
+   "why": "19 octets"
+  },
+  {
+   "payload": "e66138a1b2c3d4e503000100000000000000",
+   "why": "3 is not a kind of station"
+  }
+ ],
+ "assigns": [
+  {
+   "name": "the second uni-mod: a junction writes nothing",
+   "serial": "e66138a1b2c3d4e5",
+   "node": "1-5-1-2",
+   "home": null,
+   "payload": "e66138a1b2c3d4e502485a00",
+   "sent_to": "06:cc:9a:18:47:ed",
+   "address_from_then_on": "02:2d:00:00:00:00"
+  },
+  {
+   "name": "the fab-mod behind it, and the log it writes",
+   "serial": "0102030405060708",
+   "node": "1-5-1-2-1",
+   "home": "1-4-2-3",
+   "payload": "01020304050607080294b503012113",
+   "sent_to": "06:66:84:0d:da:15",
+   "address_from_then_on": "02:2d:40:00:00:00"
+  },
+  {
+   "name": "a device whose home is a sandbox",
+   "serial": "0000000000000000",
+   "node": "1-5-1-1-1",
+   "home": "1-4-2",
+   "payload": "000000000000000002252f020b22",
+   "sent_to": "06:af:55:70:f5:a1",
+   "address_from_then_on": "02:2f:00:00:00:00"
+  }
+ ],
+ "refused_assigns": [
+  {
+   "name": "the network's own node",
+   "payload": "e66138a1b2c3d4e50202cb00",
+   "why": "a station is given a device node"
+  },
+  {
+   "name": "a node under another branch",
+   "payload": "e66138a1b2c3d4e50301211300",
+   "why": "not beneath 1-5"
+  },
+  {
+   "name": "a home beneath the devices branch",
+   "payload": "e66138a1b2c3d4e502485a021217",
+   "why": "a home is beneath 1-4"
+  },
+  {
+   "name": "a home that is a version",
+   "payload": "e66138a1b2c3d4e502485a03025227",
+   "why": "a home is a sandbox or a source"
+  },
+  {
+   "name": "cut short",
+   "payload": "01020304050607080294b5030121",
+   "why": "the home's length passes the end"
+  },
+  {
+   "name": "an octet left over",
+   "payload": "01020304050607080294b50301211300",
+   "why": "the lengths do not add up"
+  },
+  {
+   "name": "no node",
+   "payload": "e66138a1b2c3d4e50000",
+   "why": "a place is a node"
+  },
+  {
+   "name": "a key too long for an address",
+   "payload": "e66138a1b2c3d4e50a252c000222e00001117000",
+   "why": "reached through the node above; never given as a station's place"
+  }
+ ],
+ "beats": [
+  {
+   "counter": 0,
+   "state": "ok",
+   "held": 0,
+   "payload": "00000000000000"
+  },
+  {
+   "counter": 1,
+   "state": "busy",
+   "held": 3,
+   "payload": "00000001010003"
+  },
+  {
+   "counter": 4294967295,
+   "state": "fault",
+   "held": 65535,
+   "payload": "ffffffff02ffff"
+  }
+ ],
+ "refused_beats": [
+  {
+   "payload": "00000001030000",
+   "why": "3 is not a state"
+  },
+  {
+   "payload": "000000010000",
+   "why": "6 octets"
+  },
+  {
+   "payload": "0000000100000000",
+   "why": "8 octets"
+  }
+ ],
+ "senders": [
+  {
+   "source": "02:2c:00:00:00:00",
+   "is": "placed",
+   "node": "1-5-1"
+  },
+  {
+   "source": "02:2d:00:00:00:00",
+   "is": "placed",
+   "node": "1-5-1-2"
+  },
+  {
+   "source": "02:2d:40:00:00:00",
+   "is": "placed",
+   "node": "1-5-1-2-1"
+  },
+  {
+   "source": "06:cc:9a:18:47:ed",
+   "is": "unplaced",
+   "node": null
+  }
+ ],
+ "refused_senders": [
+  {
+   "source": "03:2d:00:00:00:00",
+   "why": "a group never sends"
+  },
+  {
+   "source": "00:1b:44:11:3a:b7",
+   "why": "a manufacturer's address is not a station of this convention"
+  },
+  {
+   "source": "ff:ff:ff:ff:ff:ff",
+   "why": "nobody sends as everyone"
+  },
+  {
+   "source": "0a:2d:00:00:00:00",
+   "why": "0a is assigned to nothing here"
+  }
+ ],
+ "takes": [
+  {
+   "own": "1-5-1-2",
+   "serial": null,
+   "destination": "02:2d:00:00:00:00",
+   "takes": true,
+   "note": "its own station"
+  },
+  {
+   "own": "1-5-1-2",
+   "serial": null,
+   "destination": "02:2d:40:00:00:00",
+   "takes": false,
+   "note": "for the fab-mod behind it: a switch delivers it, the uni-mod's controller does not take it"
+  },
+  {
+   "own": "1-5-1-2",
+   "serial": null,
+   "destination": "02:2e:00:00:00:00",
+   "takes": false,
+   "note": "another junction's"
+  },
+  {
+   "own": "1-5-1-2",
+   "serial": null,
+   "destination": "03:2c:00:00:00:00",
+   "takes": true,
+   "note": "the whole bus"
+  },
+  {
+   "own": "1-5-1-2",
+   "serial": null,
+   "destination": "03:2d:00:00:00:00",
+   "takes": true,
+   "note": "itself and what is behind it"
+  },
+  {
+   "own": "1-5-1-2",
+   "serial": null,
+   "destination": "03:2d:40:00:00:00",
+   "takes": false,
+   "note": "a group beneath it"
+  },
+  {
+   "own": "1-5-1-2-1",
+   "serial": null,
+   "destination": "03:2d:00:00:00:00",
+   "takes": true,
+   "note": "the group of the junction it is behind"
+  },
+  {
+   "own": "1-5-1-2-1",
+   "serial": null,
+   "destination": "03:2e:00:00:00:00",
+   "takes": false,
+   "note": "another junction's group"
+  },
+  {
+   "own": "1-5-1-2",
+   "serial": null,
+   "destination": "ff:ff:ff:ff:ff:ff",
+   "takes": false,
+   "note": "a hello is the principal node's"
+  },
+  {
+   "own": "1-5-1",
+   "serial": null,
+   "destination": "ff:ff:ff:ff:ff:ff",
+   "takes": true,
+   "note": "the principal node takes a hello"
+  },
+  {
+   "own": "1-5-1",
+   "serial": null,
+   "destination": "03:2c:00:00:00:00",
+   "takes": true,
+   "note": "the principal node is of its own bus"
+  },
+  {
+   "own": null,
+   "serial": "e66138a1b2c3d4e5",
+   "destination": "06:cc:9a:18:47:ed",
+   "takes": true,
+   "note": "an assign, to a station with no place"
+  },
+  {
+   "own": null,
+   "serial": "e66138a1b2c3d4e5",
+   "destination": "06:66:84:0d:da:15",
+   "takes": false,
+   "note": "another board's assign"
+  },
+  {
+   "own": null,
+   "serial": "e66138a1b2c3d4e5",
+   "destination": "03:2c:00:00:00:00",
+   "takes": false,
+   "note": "a station with no place is of no group"
+  },
+  {
+   "own": null,
+   "serial": "e66138a1b2c3d4e5",
+   "destination": "ff:ff:ff:ff:ff:ff",
+   "takes": false,
+   "note": ""
+  }
+ ],
+ "first_build": [
+  {
+   "node": "1-5-1",
+   "title": "principal node",
+   "is": "network",
+   "route_key": "001011",
+   "station": "02:2c:00:00:00:00",
+   "group": "03:2c:00:00:00:00"
+  },
+  {
+   "node": "1-5-1-1",
+   "title": "uni-mod 1",
+   "is": "uni-mod",
+   "route_key": "0010111",
+   "station": "02:2e:00:00:00:00",
+   "group": "03:2e:00:00:00:00"
+  },
+  {
+   "node": "1-5-1-1-1",
+   "title": "fab-mod, USB-A (Ender 3)",
+   "is": "fab-mod",
+   "route_key": "00101111",
+   "station": "02:2f:00:00:00:00",
+   "group": "03:2f:00:00:00:00"
+  },
+  {
+   "node": "1-5-1-2",
+   "title": "uni-mod 2",
+   "is": "uni-mod",
+   "route_key": "001011010",
+   "station": "02:2d:00:00:00:00",
+   "group": "03:2d:00:00:00:00"
+  },
+  {
+   "node": "1-5-1-2-1",
+   "title": "fab-mod, Ethernet (QIDI Q2)",
+   "is": "fab-mod",
+   "route_key": "0010110101",
+   "station": "02:2d:40:00:00:00",
+   "group": "03:2d:40:00:00:00"
+  },
+  {
+   "node": "1-5-1-3",
+   "title": "uni-mod 3",
+   "is": "uni-mod",
+   "route_key": "001011011",
+   "station": "02:2d:80:00:00:00",
+   "group": "03:2d:80:00:00:00"
+  },
+  {
+   "node": "1-5-1-4",
+   "title": "uni-mod 4",
+   "is": "uni-mod",
+   "route_key": "00101100100",
+   "station": "02:2c:80:00:00:00",
+   "group": "03:2c:80:00:00:00"
+  }
+ ]
+}
