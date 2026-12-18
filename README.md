@@ -144,7 +144,7 @@ python3 check.py
 
 It prints `the reference agrees with vectors/hardware.json on all 553 checks`, or the
 first disagreements and a non-zero exit. `python3 check_hbi.py` does the same for the
-Hyphae Bus (188 checks against `vectors/hbi.json`), and `python3 -m unittest test_tree`
+Hyphae Bus (195 checks against `vectors/hbi.json`), and `python3 -m unittest test_tree`
 holds the tree model to the minting rules. All three run on every push and pull request,
 with a fourth step that refuses a copy of the standard that has drifted from its manifest.
 

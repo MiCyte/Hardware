@@ -3,8 +3,9 @@
 
 Every unit and its octets, every unit that must be refused, a frame cut into parts and
 put back together, a path as octets, the address of a station with no place, every hello,
-assign and beat, who a unit is from, and whether a station takes it. A second
-implementation is held to the same file: read ``vectors/hbi.json`` and compare.
+assign and beat, who a unit is from, and whether a station takes it, for itself or for a
+board it carries. A second implementation is held to the same file: read
+``vectors/hbi.json`` and compare.
 
 Exits 0 when everything agrees and 1 with the first disagreements when anything does not.
 """
@@ -163,8 +164,13 @@ for case in V["refused_senders"]:
     refused(f"sender {case['source']}", hbi.sender, case["source"])
 for case in V["takes"]:
     serial = bytes.fromhex(case["serial"]) if case["serial"] else None
-    same(f"{case['own'] or 'a station with no place'} takes {case['destination']}",
-         hbi.takes(case["own"], case["destination"], serial=serial), case["takes"])
+    carrying = f" carrying {case['carries']}" if case["carries"] else ""
+    answer(f"{case['own'] or 'a station with no place'}{carrying} takes {case['destination']}",
+           case["takes"], hbi.takes, case["own"], case["destination"], serial=serial,
+           carries=case["carries"])
+for case in V["refused_takes"]:
+    refused(f"{case['own']} carrying {case['carries']}", hbi.takes, case["own"],
+            case["destination"], carries=case["carries"])
 
 # the first build, held to the hardware tree's own reference
 for row in V["first_build"]:

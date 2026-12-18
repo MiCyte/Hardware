@@ -30,6 +30,10 @@ not decided, and §13 says what a firmware may rely on meanwhile.
 - A uni-mod has a bus port toward the head (**up**), a bus port away from it (**down**),
   and an off-ramp to what is behind it. It carries a frame along the chain or hands it
   down, by the rule of [`hardware-tree.md`](hardware-tree.md) §6.
+- A node is on the bus in one of two ways, and from the bus the two look the same. It
+  has an Ethernet controller of its own, or it is **carried**: the uni-mod it sits behind
+  answers at its address and passes what it takes over whatever joins the two boards
+  (§4). A fab-mod wired to its uni-mod's controller by a serial line is carried.
 - A fab-mod speaks a machine's own language on one side (a printer's serial line over USB,
   a printer's network interface) and HBI on the other. The machine is not a node. It is
   what the fab-mod's home document is about.
@@ -115,10 +119,15 @@ A station's address is its place, by the rule of [`hardware-tree.md`](hardware-t
   `1-5-1`. Every placed station of the bus is in it.
 - A placed station takes a unit sent to its own station address, and to the group of its
   own node or of any node above it. It takes nothing else.
-- A uni-mod's controller does not take a unit addressed to the fab-mod behind it. The
-  uni-mod delivers it down its off-ramp and the fab-mod takes it.
-- A station MUST send from its own address and no other. A unit from an address that is
-  not `02:` or `06:` is not a station's, and is dropped.
+- A fab-mod with an Ethernet controller of its own takes what is sent to it, and the
+  uni-mod's controller does not.
+- A **carried** node has an address like any other, and the uni-mod's controller stands
+  for it: it takes what the carried node would take, and sends the node's units from the
+  node's address, never from its own. Nothing else on the bus can tell, and nothing else
+  needs to. What joins the two boards is theirs (§14).
+- A station MUST send from its own address, or from that of a node it carries, and from
+  no other. A unit from an address that is not `02:` or `06:` is not a station's, and is
+  dropped.
 - A node whose key is longer than forty bits has no station address. It is reached
   through the node above it, and is never given to a station as its place.
 
@@ -228,7 +237,8 @@ its place from where it is plugged in.
    `serial` is the board's own, eight octets, the one its microcontroller was made with.
    `kind` is `1` for a uni-mod, `2` for a fab-mod, `0` for anything else. `firmware` is
    three numbers. `behind` is the station address of the uni-mod it is wired behind when
-   it knows it, and zeros when it does not.
+   it knows it, and zeros when it does not. A uni-mod says hello for a board it carries,
+   from that board's `06:` address, with its own station as `behind`.
 2. **The principal node tells its instance**, which shows the board as waiting.
 3. **A person places it**: mints the node, with its title, its type and its home. This
    is the act that decides the id, and it is the instance's
@@ -333,9 +343,9 @@ gives the answers in the vectors is as right as this one.
 |---|---|
 | ix Industrial, type A | the bus connector. Type A is the keying used for Ethernet |
 | W55RP20 | a uni-mod's controller: a microcontroller and a wired Ethernet controller in one package |
-| LX-SG401 | named for the uni-mod beside the controller. Its role is not confirmed here from a datasheet |
-| RP2350 board with a USB-A port | the fab-mod for a printer driven over a USB serial line (an Ender 3) |
-| RP2350 board with an Ethernet port | the fab-mod for a printer with a network interface (a QIDI Q2) |
+| LX-SG401 | read as the small Ethernet switch that joins the up port, the down port and the controller. Not confirmed from a datasheet |
+| RP2350 board with a USB-A port | the fab-mod for a printer driven over a USB serial line (an Ender 3). The port faces the printer, so the board is carried by its uni-mod |
+| RP2350 board with an Ethernet port | the fab-mod for a printer with a network interface (a QIDI Q2). Read as: the port faces the printer, and the board is carried |
 | a two-conductor cable | power, beside the bus cable |
 
 Three things to check on the bench before anything is built on them, because this page
@@ -368,6 +378,10 @@ Each is in the vectors. A change to any of them changes the version octet.
 - **What a fab-mod reads and writes.** The rows of a printer's home document: a job, its
   state, a temperature, an order to stop. It is a document type of the library, one per
   kind of machine, and none is written yet.
+- **The line to a carried board.** What a uni-mod's controller and a fab-mod say to each
+  other when they are joined by something other than Ethernet. Carrying the unit itself,
+  octet for octet, with its length in front, keeps one parser in both firmwares; this
+  page does not require it.
 - **Keys on the wire.** A device seated with a key of its own, signing what it sends
   ([`hardware-tree.md`](hardware-tree.md) §9).
 - **A call at a device's own node**, and a `read` of what a device is: its firmware, its
@@ -390,10 +404,13 @@ temperature, and the instance is off.
 1. The fab-mod builds a call frame: `edit`, its own node, one datum, the temperature. It
    is ten octets, `0d11580087028000e507`
    ([`standard/mpi/frame.md`](standard/mpi/frame.md) §11).
-2. It sends one Ethernet frame from `02:2f:00:00:00:00` to `02:2c:00:00:00:00`, type
-   `88b5`, with the unit `00 01 0007 00 01 000a` and the ten octets, then 28 zeros.
-3. The uni-mod `1-5-1-1` sees a frame for the key `001011`. That is not its own key,
-   `0010111`, and does not begin with it: **pass**, up the chain.
+2. One Ethernet frame leaves from `02:2f:00:00:00:00` for `02:2c:00:00:00:00`, type
+   `88b5`, with the unit `00 01 0007 00 01 000a` and the ten octets, then 28 zeros. This
+   fab-mod is carried, so it is its uni-mod's controller that puts the frame on the wire,
+   from the fab-mod's address.
+3. The frame is for the key `001011`. A uni-mod between here and the head, such as
+   `1-5-1-2` with the key `001011010`, finds that it is not its own key and does not
+   begin with it: **pass**, up the chain.
 4. The principal node reads the source as node `1-5-1-1-1`, finds its home `1-4-2-3`,
    performs the edit on the copy it keeps, and answers `00 02 0007 00 01 0001 72`:
    done, nothing read.
@@ -401,4 +418,4 @@ temperature, and the instance is off.
 6. An hour later the instance is reachable. The principal node sends the call as its own,
    signed, naming the seat at `1-4-2-3` as the actor, after every call it took before it.
 
-The fab-mod sent one frame and heard one back. It never knew the instance was off.
+The fab-mod made one call and heard one answer. It never knew the instance was off.

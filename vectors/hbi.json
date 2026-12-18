@@ -620,6 +620,7 @@
   {
    "own": "1-5-1-2",
    "serial": null,
+   "carries": [],
    "destination": "02:2d:00:00:00:00",
    "takes": true,
    "note": "its own station"
@@ -627,6 +628,7 @@
   {
    "own": "1-5-1-2",
    "serial": null,
+   "carries": [],
    "destination": "02:2d:40:00:00:00",
    "takes": false,
    "note": "for the fab-mod behind it: a switch delivers it, the uni-mod's controller does not take it"
@@ -634,6 +636,7 @@
   {
    "own": "1-5-1-2",
    "serial": null,
+   "carries": [],
    "destination": "02:2e:00:00:00:00",
    "takes": false,
    "note": "another junction's"
@@ -641,6 +644,7 @@
   {
    "own": "1-5-1-2",
    "serial": null,
+   "carries": [],
    "destination": "03:2c:00:00:00:00",
    "takes": true,
    "note": "the whole bus"
@@ -648,6 +652,7 @@
   {
    "own": "1-5-1-2",
    "serial": null,
+   "carries": [],
    "destination": "03:2d:00:00:00:00",
    "takes": true,
    "note": "itself and what is behind it"
@@ -655,6 +660,7 @@
   {
    "own": "1-5-1-2",
    "serial": null,
+   "carries": [],
    "destination": "03:2d:40:00:00:00",
    "takes": false,
    "note": "a group beneath it"
@@ -662,6 +668,7 @@
   {
    "own": "1-5-1-2-1",
    "serial": null,
+   "carries": [],
    "destination": "03:2d:00:00:00:00",
    "takes": true,
    "note": "the group of the junction it is behind"
@@ -669,6 +676,7 @@
   {
    "own": "1-5-1-2-1",
    "serial": null,
+   "carries": [],
    "destination": "03:2e:00:00:00:00",
    "takes": false,
    "note": "another junction's group"
@@ -676,6 +684,7 @@
   {
    "own": "1-5-1-2",
    "serial": null,
+   "carries": [],
    "destination": "ff:ff:ff:ff:ff:ff",
    "takes": false,
    "note": "a hello is the principal node's"
@@ -683,6 +692,7 @@
   {
    "own": "1-5-1",
    "serial": null,
+   "carries": [],
    "destination": "ff:ff:ff:ff:ff:ff",
    "takes": true,
    "note": "the principal node takes a hello"
@@ -690,6 +700,7 @@
   {
    "own": "1-5-1",
    "serial": null,
+   "carries": [],
    "destination": "03:2c:00:00:00:00",
    "takes": true,
    "note": "the principal node is of its own bus"
@@ -697,6 +708,7 @@
   {
    "own": null,
    "serial": "e66138a1b2c3d4e5",
+   "carries": [],
    "destination": "06:cc:9a:18:47:ed",
    "takes": true,
    "note": "an assign, to a station with no place"
@@ -704,6 +716,7 @@
   {
    "own": null,
    "serial": "e66138a1b2c3d4e5",
+   "carries": [],
    "destination": "06:66:84:0d:da:15",
    "takes": false,
    "note": "another board's assign"
@@ -711,6 +724,7 @@
   {
    "own": null,
    "serial": "e66138a1b2c3d4e5",
+   "carries": [],
    "destination": "03:2c:00:00:00:00",
    "takes": false,
    "note": "a station with no place is of no group"
@@ -718,9 +732,78 @@
   {
    "own": null,
    "serial": "e66138a1b2c3d4e5",
+   "carries": [],
    "destination": "ff:ff:ff:ff:ff:ff",
    "takes": false,
    "note": ""
+  },
+  {
+   "own": "1-5-1-2",
+   "serial": null,
+   "carries": [
+    "1-5-1-2-1"
+   ],
+   "destination": "02:2d:40:00:00:00",
+   "takes": true,
+   "note": "a uni-mod that carries its fab-mod takes what is sent to it"
+  },
+  {
+   "own": "1-5-1-2",
+   "serial": null,
+   "carries": [
+    "1-5-1-2-1"
+   ],
+   "destination": "03:2d:40:00:00:00",
+   "takes": true,
+   "note": "and what is sent to the carried node's own group"
+  },
+  {
+   "own": "1-5-1-2",
+   "serial": null,
+   "carries": [
+    "1-5-1-2-1"
+   ],
+   "destination": "02:2d:00:00:00:00",
+   "takes": true,
+   "note": "and still its own"
+  },
+  {
+   "own": "1-5-1-2",
+   "serial": null,
+   "carries": [
+    "1-5-1-2-1"
+   ],
+   "destination": "02:2f:00:00:00:00",
+   "takes": false,
+   "note": "another uni-mod's fab-mod is not carried here"
+  },
+  {
+   "own": "1-5-1-2",
+   "serial": null,
+   "carries": [
+    "1-5-1-2-1"
+   ],
+   "destination": "ff:ff:ff:ff:ff:ff",
+   "takes": false,
+   "note": "carrying a node does not make a station the principal"
+  }
+ ],
+ "refused_takes": [
+  {
+   "own": "1-5-1-2",
+   "carries": [
+    "1-5-1-1-1"
+   ],
+   "destination": "02:2f:00:00:00:00",
+   "why": "a station carries only nodes beneath its own"
+  },
+  {
+   "own": "1-5-1-2",
+   "carries": [
+    "1-5-1-2"
+   ],
+   "destination": "02:2d:00:00:00:00",
+   "why": "a station does not carry itself"
   }
  ],
  "first_build": [

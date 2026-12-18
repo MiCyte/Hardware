@@ -325,7 +325,8 @@ def sender(source: str) -> tuple[str, tuple[int, ...] | None]:
     raise MpiFormatError(f"{source} is not a station of this convention")
 
 
-def takes(own: str | Iterable[int] | None, destination: str, *, serial: bytes | None = None) -> bool:
+def takes(own: str | Iterable[int] | None, destination: str, *, serial: bytes | None = None,
+          carries: Iterable[str | Iterable[int]] = ()) -> bool:
     """Whether a station takes a unit sent to ``destination``.
 
     ``own`` is the station's node, or ``None`` while it has no place; an unplaced station
@@ -333,10 +334,20 @@ def takes(own: str | Iterable[int] | None, destination: str, *, serial: bytes | 
     A placed station takes what is sent to its own station address, and to the group
     address of its own node or of any node above it. Nobody but the principal node takes
     a broadcast: the one unit sent that way is a hello, and it is the principal's.
+
+    ``carries`` names the nodes the station stands on the bus for: boards beneath it that
+    have no Ethernet of their own. It takes for each what that node would take. For a
+    carried board with no place yet, ask again with ``own=None`` and that board's serial.
     """
     if own is None:
         return serial is not None and destination == unplaced_address(serial)
     node = hardware.check_path(hardware.parse_path(own) if isinstance(own, str) else own)
+    for carried in carries:
+        below = hardware.device(carried)
+        if below[:len(node)] != node or len(below) == len(node):
+            raise MpiFormatError("a station carries only nodes beneath its own")
+        if takes(below, destination):
+            return True
     if destination == BROADCAST:
         return hardware.kind_of(node) == "network"
     first = _address_octets(destination)[0]
