@@ -24,7 +24,10 @@ only what changes. A reading is 5 to 17 bytes, and the smallest fits one classic
 
 ## Status
 
-**v0 is specified, held by vectors, and answered on one machine.**
+**Version 0, a draft.** It is specified, held by vectors, and answered on one machine. An
+address, a code or a field of version 0 may still move; version 1 will be the first that
+keeps them for good ([`msl.md`](msl.md) §2 and §7). This text was first published with
+MiCyte 0.7.0.
 
 | Part | State |
 |---|---|

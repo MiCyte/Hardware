@@ -4,6 +4,11 @@ MSS (Mycelium Schema Standardisation) is how a MiCyte datum document becomes one
 sequence. This directory is its specification: what a conforming encoder writes and a
 conforming decoder reads, with test vectors any implementation can be checked against.
 
+**Version.** Two formats are specified and both are stable: `mos.mss_binary_v3` (the document
+wire) and `mos.mss_binary_v4` (the transport). A format is never changed in place: a change
+to what an encoder writes is a new format with a new suffix, so a hash made under one keeps
+its meaning. This text was first published with MiCyte 0.7.0.
+
 | File | What it specifies |
 |---|---|
 | [`v3-document-wire.md`](v3-document-wire.md) | `mos.mss_binary_v3`: a canonical datum set as one bitstream. The document's identity, and what a browser decodes. |
