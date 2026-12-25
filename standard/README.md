@@ -1,7 +1,7 @@
 # The standard these drafts lean on — a copy
 
 This directory is a **copy** of two parts of the MiCyte standard, as published with
-[MiCyte 0.7.0](https://github.com/MiCyte/MiCyte/tree/v0.7.0/docs/standards) on 2026-12-24,
+[MiCyte 0.7.1](https://github.com/MiCyte/MiCyte/tree/v0.7.1/docs/standards) on 2026-12-25,
 so that the drafts in this repository can be read, and firmware written, with the pages
 they cite beside them.
 
