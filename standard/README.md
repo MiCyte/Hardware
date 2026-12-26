@@ -1,14 +1,14 @@
 # The standard these drafts lean on — a copy
 
 This directory is a **copy** of two parts of the MiCyte standard, as published with
-[MiCyte 0.7.1](https://github.com/MiCyte/MiCyte/tree/v0.7.1/docs/standards) on 2026-12-25,
+[MiCyte 0.7.2](https://github.com/MiCyte/MiCyte/tree/v0.7.2/docs/standards) on 2026-12-26,
 so that the drafts in this repository can be read, and firmware written, with the pages
 they cite beside them.
 
 | Directory | What it is |
 |---|---|
 | [`mss/`](mss/README.md) | **MSS**, the binary document format every bit on these pages comes from: the gamma code, a document on the wire, a document in transport. With a reference decoder in JavaScript and vectors. |
-| [`mpi/`](mpi/README.md) | **MPI**, the local network standard: the system tree, the library (MSL), and the call frame, with vectors. |
+| [`mpi/`](mpi/README.md) | **MPI**, the local network standard: the system tree, the library (MSL), the call frame, and how a thing is grounded, with vectors. |
 
 **Nothing here is edited in this repository.** A change to one of these pages is made in
 the core and copied again, whole. [`COPY.sha256`](COPY.sha256) lists every file, and the
