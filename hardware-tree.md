@@ -1,16 +1,18 @@
-# The hardware tree — a device's id is its place (draft)
+# The hardware tree — a device's id is its place
 
 An instance's own tree says where a thing is inside the instance
 ([`leans-on.md`](leans-on.md) §1). This page gives the instance's **hardware** a branch
 of that tree, to any depth, so that a device's id is a path like every other id here, and so
 that a junction on a wire can decide what to do with a frame by comparing bits.
 
-**Status: a draft.** The Python reference reads and writes every id on this page
+**Status.** The Python reference reads and writes every id on this page
 ([`reference/hardware.py`](reference/hardware.py)) and the vectors hold it
-([`vectors/hardware.json`](vectors/hardware.json)). A tree can be kept in a file
-([`reference/tree.py`](reference/tree.py)); the core's store does not keep the branch yet,
-no call is made at one of its nodes, and no transport is specified. What is not decided is listed
-in §11. An address on this page may still move.
+([`vectors/hardware.json`](vectors/hardware.json)). The first transport is built on it:
+the Hyphae Bus ([`hyphae-bus.md`](hyphae-bus.md), version 1). What that version is built
+on is fixed with it: the route key (§5), what a junction does (§6) and the addresses of
+§10. A tree can be kept in a file ([`reference/tree.py`](reference/tree.py)). Not built
+yet: the core's store does not keep the branch, and no call is made at one of its nodes.
+§11 lists what is not decided.
 
 ## 1. Why a branch of its own
 
@@ -170,7 +172,7 @@ of a sandbox kept for one counterparty, is not hardware and is seated where it w
 
 The reference seats no party at a device node yet (§11).
 
-## 10. On Ethernet (draft)
+## 10. On Ethernet
 
 A junction built around an Ethernet switch forwards by station address. The switch cannot
 compare route keys, so the key is written into the address, and the switch then forwards
@@ -210,14 +212,17 @@ group address   := 03 : the same
 - **A call at a device node.** A frame names a node beneath `1-4` or the instance
   ([`leans-on.md`](leans-on.md) §5). A call an instance sends *to* a device, addressed by its
   id, is the next thing this page needs.
-- **The transport.** Which frame type carries a call on Ethernet, how a sender is proved
-  on a wire (a seat's own key, or the manager that fronts the wire, as
-  [`leans-on.md`](leans-on.md) §5 says a binding must), which answer belongs to which
-  call, and a frame longer than its unit. A first binding is being drafted here before
-  it joins the standard: the **Hyphae Bus**, a chain of junctions on wired Ethernet, and
-  its convention **HBI** (Hyphae Bus Interfacing), [`hyphae-bus.md`](hyphae-bus.md).
-- **Bulk data.** A camera's footage is not a call. The manager says who may ask, and the
-  two devices then speak to each other directly. How that is granted is not written.
+- **Another transport.** The first one is written: the **Hyphae Bus**, a chain of
+  junctions on wired Ethernet, and its convention **HBI** (Hyphae Bus Interfacing),
+  [`hyphae-bus.md`](hyphae-bus.md), version 1. It says which frame type carries a call on
+  Ethernet, how a sender is proved on the wire (each board's own key, and the manager
+  that fronts the wire to the instance, as [`leans-on.md`](leans-on.md) §5 says a binding
+  must), which answer belongs to which call, and a frame longer than its unit. A wire
+  that is not a closed chain of Ethernet is another page, and none is written.
+- **Bulk data between two devices.** A camera's footage is not a call. The manager says
+  who may ask, and the two devices then speak to each other directly. How that is granted
+  is not written. A file from the manager to one device is: the Hyphae Bus carries it in
+  pieces ([`hyphae-bus.md`](hyphae-bus.md) §13).
 - **Power, connectors and the board.** Not this standard's.
 
 ## 12. A worked example

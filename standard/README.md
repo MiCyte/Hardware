@@ -1,8 +1,8 @@
-# The standard these drafts lean on — a copy
+# The standard these pages lean on — a copy
 
 This directory is a **copy** of two parts of the MiCyte standard, as published with
 [MiCyte 0.7.2](https://github.com/MiCyte/MiCyte/tree/v0.7.2/docs/standards) on 2026-12-26,
-so that the drafts in this repository can be read, and firmware written, with the pages
+so that the pages of this repository can be read, and firmware written, with the pages
 they cite beside them.
 
 | Directory | What it is |
@@ -26,11 +26,11 @@ Three things to know when reading the copy:
   names a file such as `micyte/core/mpi/frame.py`, points into the core's own repository.
   Those files are not copied.
 - **`mpi/hardware-tree.md` is the hardware tree as the core holds it.** The page at the
-  top of this repository, [`../hardware-tree.md`](../hardware-tree.md), is the same draft
+  top of this repository, [`../hardware-tree.md`](../hardware-tree.md), is the same page
   where it is worked on, and is the one to change. The two say the same rules, and
   `mpi/vectors/hardware.json` is byte for byte the [`../vectors/hardware.json`](../vectors/hardware.json)
   this repository checks against.
 
-What is worked out here and is not in the core yet: the tree kept in a file
-([`../reference/tree.py`](../reference/tree.py)) and the Hyphae Bus
-([`../hyphae-bus.md`](../hyphae-bus.md)).
+What is worked out here and is not in a released version of the core: the tree kept in a
+file ([`../reference/tree.py`](../reference/tree.py)) and the Hyphae Bus
+([`../hyphae-bus.md`](../hyphae-bus.md), version 1).

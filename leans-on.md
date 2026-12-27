@@ -4,8 +4,7 @@
 instance addresses what it holds (its *system tree*), the frame a call is written in, and
 the binary document format the bits come from (MSS). Those pages are copied whole under
 [`standard/`](standard/README.md). This page restates the parts the hardware tree uses,
-and only those, so the draft can be read and implemented without them. When the draft is
-settled it joins the rest and this page goes away.
+and only those, so that page can be read and implemented without them.
 
 Nothing here is new. Where this page and the standard it restates ever differ, the standard
 is right and this page is the mistake.
