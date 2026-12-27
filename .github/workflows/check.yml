@@ -1,8 +1,10 @@
 name: Check
 
-# The references against their vectors, the tree model against the draft's rules, and the
-# copy of the standard against its manifest.
-# Nothing is installed and no third-party action runs beyond the checkout.
+# The references against their vectors, the tree model against the page's rules, the
+# bus's vector file against the script that writes it, and the copy of the standard
+# against its manifest.
+# One package is installed, for the four constructions the bus uses. No third-party
+# action runs beyond the checkout.
 
 on:
   push:
@@ -21,7 +23,14 @@ jobs:
         run: python3 check.py
       - name: The tree model keeps the minting rules
         run: python3 -m unittest -v test_tree
+      - name: The one package the bus reference needs, in an environment of its own
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/python" -m pip install --quiet cryptography
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
       - name: The Hyphae Bus reference agrees with its vectors
         run: python3 check_hbi.py
+      - name: The bus's vector file is the one the reference writes
+        run: python3 make_vectors.py --check
       - name: The copy of the standard has not drifted
         run: cd standard && sha256sum -c --quiet COPY.sha256

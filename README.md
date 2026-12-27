@@ -1,6 +1,6 @@
 # Hardware
 
-Two draft standards for the hardware of a MiCyte instance.
+Two standards for the hardware of a MiCyte instance.
 
 - **The hardware tree**: how an instance names its hardware. **A device's id is its place
   in the wiring, and a junction on the wire decides what to do with a frame by comparing
@@ -8,24 +8,28 @@ Two draft standards for the hardware of a MiCyte instance.
 - **The Hyphae Bus**, and its convention **HBI** (Hyphae Bus Interfacing): the first wire
   those ids travel on. A chain of junctions (*uni-mods*) on wired Ethernet, with one
   *principal node* at its head that speaks for the bus to the instance and keeps what the
-  devices say while the instance cannot be reached. [`hyphae-bus.md`](hyphae-bus.md)
+  devices say while the instance cannot be reached. Every board holds a key of its own,
+  and what crosses the wire is signed or sealed. [`hyphae-bus.md`](hyphae-bus.md)
 
-This repository is where the drafts are worked out. It holds each page, a reference
-implementation in one file, and the vectors a second implementation is held to. The
-standard they lean on (the system tree, the call frame and the MSS binary format the bits
-come from) is copied under [`standard/`](standard/README.md). When a draft is settled it
-joins that standard, and this repository stays as its history.
+This repository is where the two are worked out. It holds each page, a reference
+implementation, and the vectors a second implementation is held to. The standard they
+lean on (the system tree, the call frame and the MSS binary format the bits come from) is
+copied under [`standard/`](standard/README.md). The hardware tree is a page of that
+standard already. The Hyphae Bus is not in a released version of the core yet.
 
-**Status: drafts.** Ids can be read, written and routed, and a wiring can be kept in a
-file, changed and drawn (`reference/tree.py`). What crosses a Hyphae Bus can be read and
-written octet for octet (`reference/hbi.py`). The core's store does not hold the branch
-yet, no call is addressed to a device's own node, no firmware exists, and nothing here
-has been on a wire. A number on these pages may still move. What is undecided is listed
-in [`hardware-tree.md`](hardware-tree.md) §11 and [`hyphae-bus.md`](hyphae-bus.md) §14.
+**Status.** The hardware tree's ids can be read, written and routed, and a wiring can be
+kept in a file, changed and drawn (`reference/tree.py`). The Hyphae Bus is at version 1:
+every octet that crosses it, each side's keys, and what each side believes are read,
+written and checked (`reference/hbi.py`), and a conversation between a principal node
+and three boards is played step by step (`reference/conversation.py`). Not built yet: the
+core's store does not hold the branch, no call is addressed to a device's own node, no
+firmware exists, and nothing here has been on a wire. Nobody outside has reviewed how the
+bus uses its keys. What is undecided is listed in [`hardware-tree.md`](hardware-tree.md)
+§11 and [`hyphae-bus.md`](hyphae-bus.md) §19.
 
 **Writing firmware for a uni-mod or a fab-mod?** Read [`hyphae-bus.md`](hyphae-bus.md):
-§11 is what a firmware must do, §13 is what it may rely on while the draft moves, and
-[`vectors/hbi.json`](vectors/hbi.json) is what it is held to.
+§16 is what a firmware must do, §18 is what version 1 fixes, §15 is what the keys prove
+and what they do not, and [`vectors/hbi.json`](vectors/hbi.json) is what it is held to.
 
 ## The idea in one screen
 
@@ -79,19 +83,21 @@ without knowing it.
 
 | Path | What it is |
 |---|---|
-| [`hardware-tree.md`](hardware-tree.md) | the draft: the tree, what a node carries, the route key, what a junction does, minting, seats, the Ethernet binding, what is not decided, a worked example |
-| [`leans-on.md`](leans-on.md) | the parts of the wider standard the draft uses, restated so it can be read alone: the system tree, a path in text and in bits, the gamma code, minting, seats |
+| [`hardware-tree.md`](hardware-tree.md) | the hardware tree: the tree, what a node carries, the route key, what a junction does, minting, seats, the Ethernet binding, what is not decided, a worked example |
+| [`leans-on.md`](leans-on.md) | the parts of the wider standard the hardware tree uses, restated so it can be read alone: the system tree, a path in text and in bits, the gamma code, minting, seats |
 | [`reference/hardware.py`](reference/hardware.py) | the reference: one file, Python 3.10 or later, nothing to install |
 | [`vectors/hardware.json`](vectors/hardware.json) | a house on one cable: 14 nodes with their keys and addresses, what each does with a frame for every other, a key too long for an address, and every path, key and address that must be refused |
 | [`check.py`](check.py) | holds the reference to the vectors |
 | [`reference/tree.py`](reference/tree.py) | a hardware tree kept in one file: mint a network, wire a device, move it, retire it, draw the hierarchy, and say what each junction does with a frame |
-| [`examples/house.json`](examples/house.json) | the worked example of the draft's §12 as such a file |
-| [`test_tree.py`](test_tree.py) | holds the tree to the draft's minting rules, and its house to the vectors |
-| [`hyphae-bus.md`](hyphae-bus.md) | the Hyphae Bus draft: the parts, the principal node, the wire, addresses, the unit an Ethernet frame carries, a call and its answer, who is calling, how a new board is given its place, what the principal node keeps, what a firmware must do, what is not decided, a worked example |
-| [`reference/hbi.py`](reference/hbi.py) | the HBI reference: one file, beside `hardware.py` and importing it |
-| [`vectors/hbi.json`](vectors/hbi.json) | units and their octets, a frame cut into parts, a path as octets, hello, assign and beat, who a unit is from, who takes it, the first build's addresses, and everything that must be refused |
-| [`check_hbi.py`](check_hbi.py) | holds the HBI reference to its vectors |
-| [`standard/`](standard/README.md) | a copy of the MSS and MPI pages the drafts cite, with their vectors. Not edited here |
+| [`examples/house.json`](examples/house.json) | the worked example of the hardware tree's §12 as such a file |
+| [`test_tree.py`](test_tree.py) | holds the tree to the page's minting rules, and its house to the vectors |
+| [`hyphae-bus.md`](hyphae-bus.md) | the Hyphae Bus, version 1: the parts, the principal node, the wire, addresses, the unit an Ethernet frame carries, keys, a unit signed and a unit sealed, how a new board is given its place, a session, a call and its answer, who is calling, what the principal node keeps, a file in pieces, the line to a carried board, what is proved and what is not, what a firmware must do, the first build's parts, what version 1 fixes, what is not decided, a worked example |
+| [`reference/hbi.py`](reference/hbi.py) | the HBI reference: one file, beside `hardware.py` and importing it. It needs the `cryptography` package |
+| [`reference/conversation.py`](reference/conversation.py) | plays the conversation in the vectors against the reference: one function, which a second implementation mirrors with its own two sides |
+| [`vectors/hbi.json`](vectors/hbi.json) | the four constructions against their own documents' examples; units and their octets; a frame cut into parts; hello, assign, join, welcome, confirm, beat, fetch and piece; units signed and sealed with published test keys; a session's keys; the line to a carried board; who a unit is from and who takes it; the first build's addresses; a conversation of 289 steps; and everything that must be refused |
+| [`make_vectors.py`](make_vectors.py) | writes `vectors/hbi.json` from the reference. `--check` says whether the file is the one it would write |
+| [`check_hbi.py`](check_hbi.py) | holds the HBI reference to its vectors, working each answer again from its parts |
+| [`standard/`](standard/README.md) | a copy of the MSS and MPI pages these pages cite, with their vectors. Not edited here |
 
 ## Model a wiring
 
@@ -144,9 +150,20 @@ python3 check.py
 
 It prints `the reference agrees with vectors/hardware.json on all 553 checks`, or the
 first disagreements and a non-zero exit. `python3 check_hbi.py` does the same for the
-Hyphae Bus (195 checks against `vectors/hbi.json`), and `python3 -m unittest test_tree`
-holds the tree model to the minting rules. All three run on every push and pull request,
-with a fourth step that refuses a copy of the standard that has drifted from its manifest.
+Hyphae Bus (913 checks against `vectors/hbi.json`), `python3 make_vectors.py --check`
+says the vector file is the one the reference writes, and `python3 -m unittest test_tree`
+holds the tree model to the minting rules. All four run on every push and pull request,
+with a step that refuses a copy of the standard that has drifted from its manifest.
+
+The two bus checks need one package, for Ed25519, X25519, ChaCha20-Poly1305 and HKDF:
+
+```
+python3 -m pip install cryptography
+```
+
+**The keys in `vectors/hbi.json` are published.** Each is the SHA-256 of a name the file
+gives. They are there so a firmware can check its own signing and sealing against known
+answers. Never put one on a board.
 
 A second implementation, in C on a microcontroller or in anything else, is right when it
 gives the answers in `vectors/hardware.json` and `vectors/hbi.json`. Each file says how
@@ -155,23 +172,28 @@ much as the ones that must be answered.
 
 `vectors/hardware.json` and the body of `reference/hardware.py` are the MiCyte core's own,
 copied here unchanged. `reference/tree.py`, `reference/hbi.py` and `vectors/hbi.json` are
-worked out here first and are not in the core. The reference's first section restates the
-core's path and gamma primitives so the file runs alone.
+worked out here first and are not in a released version of the core. The reference's
+first section restates the core's path and gamma primitives so the file runs alone.
 
 ## What is not here yet
 
 - the branch in the core's own store, and a device seated there;
 - a call an instance sends *to* a device, addressed by its id;
 - a transport other than the Hyphae Bus, and the bus on a wire it shares;
-- bulk data, such as a camera's footage or a print's job file, which is not a call;
+- bulk data between two devices, such as a camera's footage. A file from the principal
+  node to one device, such as a print's job, is here ([`hyphae-bus.md`](hyphae-bus.md) §13);
 - what a machine's own document holds: the rows a printer's fab-mod reads and writes;
-- firmware for a junction, and the software of a principal node;
+- firmware for a junction, and a released version of the principal node's software;
+- a review, by someone outside, of how the bus uses its keys;
 - power, connectors and the board, which are not this standard's.
 
 ## Changing it
 
-Open an issue to argue with the draft, or a pull request to change it. A change to a rule
-changes the page, the reference and the vectors together, and `check.py` passes. Every
+Open an issue to argue with a page, or a pull request to change it. A change to a rule
+changes the page, the reference and the vectors together, and the checks pass. The bus's
+vectors are changed by changing `make_vectors.py` and running it, never by hand. A flaw
+in how the bus uses its keys is welcome as an issue like any other: nothing runs on this
+version yet, so saying it in the open puts nothing at risk. Every
 commit in a pull request carries a sign-off (`git commit -s`), the
 [Developer Certificate of Origin](https://developercertificate.org).
 
