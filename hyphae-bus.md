@@ -17,10 +17,10 @@ on this page, and [`vectors/hbi.json`](vectors/hbi.json) holds it to 913 checks,
 them a conversation of 289 steps between a principal node and three boards
 ([`reference/conversation.py`](reference/conversation.py)). The reference covers what
 crosses the wire and who is believed. What the principal node does with a call once it
-has it (§11, §12) is its software's, which is not in a released version of the package
-yet. No firmware exists and nothing here has been on a wire. Nobody outside has reviewed
-how the keys are used: §15 says what that means for a build. §18 lists what version 1
-fixes and §19 what it leaves open.
+has it (§11, §12) is its software's, which is in the package from MiCyte 0.8.0
+(`micyte.adapters.hbi`). No firmware exists and nothing here has been on a wire. Nobody
+outside has reviewed how the keys are used: §15 says what that means for a build. §18
+lists what version 1 fixes and §19 what it leaves open.
 
 Draft 0 had no keys on the wire. A unit of draft 0 is not read by version 1.
 
@@ -90,8 +90,8 @@ MiCyte instance cut down to what a bus needs, called a **node instance**:
 - It MUST NOT pass a bus frame to its other link, or a frame from that link onto the bus.
   It is a party on both sides, never a bridge.
 - Its software is the MiCyte package with a bus adapter and with what a bus does not need
-  left off. It is one code base with the instance, not a second one. It is not in a
-  released version of the package yet.
+  left off. It is one code base with the instance, not a second one. It is in the
+  package from MiCyte 0.8.0 (`micyte.adapters.hbi`).
 
 Why not a full instance: a bus needs no people, no pages and no tree of its own, and a
 node that held them would have to be administered. Why not less: it has to decide a call,

@@ -1,7 +1,7 @@
 # The standard these pages lean on — a copy
 
 This directory is a **copy** of two parts of the MiCyte standard, as published with
-[MiCyte 0.7.2](https://github.com/MiCyte/MiCyte/tree/v0.7.2/docs/standards) on 2026-12-26,
+[MiCyte 0.8.0](https://github.com/MiCyte/MiCyte/tree/v0.8.0/docs/standards) on 2026-12-30,
 so that the pages of this repository can be read, and firmware written, with the pages
 they cite beside them.
 
@@ -31,6 +31,7 @@ Three things to know when reading the copy:
   `mpi/vectors/hardware.json` is byte for byte the [`../vectors/hardware.json`](../vectors/hardware.json)
   this repository checks against.
 
-What is worked out here and is not in a released version of the core: the tree kept in a
-file ([`../reference/tree.py`](../reference/tree.py)) and the Hyphae Bus
-([`../hyphae-bus.md`](../hyphae-bus.md), version 1).
+What is worked out here: the tree kept in a file
+([`../reference/tree.py`](../reference/tree.py)), which is not in a released version of
+the core, and the Hyphae Bus ([`../hyphae-bus.md`](../hyphae-bus.md), version 1), whose
+reference and vectors the core carries from MiCyte 0.8.0.

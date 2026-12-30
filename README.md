@@ -15,7 +15,8 @@ This repository is where the two are worked out. It holds each page, a reference
 implementation, and the vectors a second implementation is held to. The standard they
 lean on (the system tree, the call frame and the MSS binary format the bits come from) is
 copied under [`standard/`](standard/README.md). The hardware tree is a page of that
-standard already. The Hyphae Bus is not in a released version of the core yet.
+standard already. The Hyphae Bus's page is kept here; from MiCyte 0.8.0 the core carries
+its reference and its vectors, in the software of a principal node.
 
 **Status.** The hardware tree's ids can be read, written and routed, and a wiring can be
 kept in a file, changed and drawn (`reference/tree.py`). The Hyphae Bus is at version 1:
@@ -172,8 +173,10 @@ much as the ones that must be answered.
 
 `vectors/hardware.json` and the body of `reference/hardware.py` are the MiCyte core's own,
 copied here unchanged. `reference/tree.py`, `reference/hbi.py` and `vectors/hbi.json` are
-worked out here first and are not in a released version of the core. The reference's
-first section restates the core's path and gamma primitives so the file runs alone.
+worked out here first. From MiCyte 0.8.0 the core carries the last two unchanged (the
+reference's body is `micyte/adapters/hbi/wire.py`); `reference/tree.py` is not in a
+released version of the core. The reference's first section restates the core's path
+and gamma primitives so the file runs alone.
 
 ## What is not here yet
 
@@ -183,7 +186,8 @@ first section restates the core's path and gamma primitives so the file runs alo
 - bulk data between two devices, such as a camera's footage. A file from the principal
   node to one device, such as a print's job, is here ([`hyphae-bus.md`](hyphae-bus.md) §13);
 - what a machine's own document holds: the rows a printer's fab-mod reads and writes;
-- firmware for a junction, and a released version of the principal node's software;
+- firmware for a junction, and a principal node that has run on a board (its software is
+  in MiCyte 0.8.0, `python -m micyte.adapters.hbi`);
 - a review, by someone outside, of how the bus uses its keys;
 - power, connectors and the board, which are not this standard's.
 
